@@ -2,6 +2,10 @@
 
 Babashka [http-client](https://github.com/babashka/http-client): HTTP client for Clojure and babashka built on java.net.http
 
+## Unreleased
+
+- [#96](https://github.com/babashka/http-client/issues/96): return an empty body for a response without content that has a `Content-Encoding: gzip` or `deflate` header ([@klapuch](https://github.com/klapuch))
+
 ## 0.4.26 (2026-10-25)
 
 - [#91](https://github.com/babashka/http-client/issues/91): `decode-body` passes a nil body through, e.g. of a 407 to `CONNECT`

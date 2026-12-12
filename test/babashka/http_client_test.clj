@@ -367,6 +367,18 @@
     (let [response (http/get "http://localhost:12233/404" {:throw false})]
       (is (= 404 (:status response))))))
 
+(deftest empty-compressed-body-test
+  (doseq [encoding ["gzip" "deflate"]]
+    (testing encoding
+      (is (= {:status 304 :body ""}
+             (-> (http/get "https://clojure.org"
+                           {:throw false
+                            :client (fn [_req]
+                                      {:status 304
+                                       :headers {"content-encoding" encoding}
+                                       :body (java.io.ByteArrayInputStream. (byte-array 0))})})
+                 (select-keys [:status :body])))))))
+
 (deftest compressed-test
   (let [resp (http/get "http://localhost:12233/gzip"
                        {:headers {"Accept-Encoding" ["gzip" "deflate"]}})]
