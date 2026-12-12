@@ -159,7 +159,12 @@
   [b]
   (when b
     (when (instance? java.io.InputStream b)
-      (GZIPInputStream. b))))
+      (try
+        (GZIPInputStream. b)
+        (catch Throwable e
+          ;; the caller never gets the response, so nobody else can close it
+          (.close ^java.io.InputStream b)
+          (throw e))))))
 
 (defmethod do-decompress-body "gzip"
   [resp]

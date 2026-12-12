@@ -373,6 +373,17 @@
     (is (= "gzip" (get-in resp [:headers "content-encoding"])))
     (is (-> resp :body (json/parse-string true) :items))))
 
+(deftest close-body-when-decompression-fails-test
+  (let [body (java.io.BufferedInputStream.
+              (java.io.ByteArrayInputStream. (.getBytes "not gzip")))]
+    (is (thrown? java.util.zip.ZipException
+                 (http/get "https://clojure.org"
+                           {:client (fn [_req]
+                                      {:status 200
+                                       :headers {"content-encoding" "gzip"}
+                                       :body body})})))
+    (is (thrown-with-msg? java.io.IOException #"closed" (.read body)))))
+
 (deftest default-client-test
   (let [resp (http/get "http://localhost:12233/get")
         headers (-> resp :body (json/parse-string true) :headers)]
