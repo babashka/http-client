@@ -130,6 +130,16 @@
 (deftest delete-test
   (is (= 200 (:status (http/delete "https://postman-echo.com/delete")))))
 
+(deftest no-content-length-without-body-test
+  ;; JDK 11 sends `Content-Length: 0` no matter how the request is built
+  (when (not= "11" (System/getProperty "java.specification.version"))
+    (doseq [request [http/get http/delete]]
+      (is (not (contains? (-> (request "http://localhost:12233/get")
+                              :body
+                              (json/parse-string true)
+                              :headers)
+                          :content-length))))))
+
 (deftest head-test
   (is (= 200 (:status (http/head "https://postman-echo.com/head"))))
   ;; github apparently sets encoding despite HEAD request, which returns empty

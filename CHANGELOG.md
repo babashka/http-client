@@ -2,6 +2,10 @@
 
 Babashka [http-client](https://github.com/babashka/http-client): HTTP client for Clojure and babashka built on java.net.http
 
+## Unreleased
+
+- [#95](https://github.com/babashka/http-client/issues/95): don't send `Content-Length: 0` for a GET or DELETE without a body on JDK 17 and up ([@klapuch](https://github.com/klapuch))
+
 ## 0.4.26 (2026-10-25)
 
 - [#91](https://github.com/babashka/http-client/issues/91): `decode-body` passes a nil body through, e.g. of a 407 to `CONNECT`
