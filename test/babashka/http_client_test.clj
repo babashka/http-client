@@ -397,6 +397,20 @@
     (is (= "gzip" (get-in resp [:headers "content-encoding"])))
     (is (-> resp :body (json/parse-string true) :items))))
 
+(deftest close-body-when-decompression-fails-test
+  (doseq [[encoding content] [["gzip" "not gzip"]
+                              ["deflate" "x"]]]
+    (testing encoding
+      (let [body (java.io.BufferedInputStream.
+                  (java.io.ByteArrayInputStream. (.getBytes ^String content)))]
+        (is (thrown? java.io.IOException
+                     (http/get "http://localhost:12233/200"
+                               {:client (fn [_req]
+                                          {:status 200
+                                           :headers {"content-encoding" encoding}
+                                           :body body})})))
+        (is (thrown-with-msg? java.io.IOException #"closed" (.read body)))))))
+
 (deftest default-client-test
   (let [resp (http/get "http://localhost:12233/get")
         headers (-> resp :body (json/parse-string true) :headers)]
