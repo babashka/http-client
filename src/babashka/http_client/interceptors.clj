@@ -154,6 +154,19 @@
     (when-let [encoding (get-in resp [:headers "content-encoding"])]
       (str/lower-case encoding))))
 
+(defn- decompress
+  "Returns `(f body)`, or an empty stream if `body` is an empty stream.
+  A response without content, e.g. a 304, may have a content-encoding header."
+  [body f]
+  (if (instance? java.io.InputStream body)
+    (let [stream (java.io.BufferedInputStream. body)]
+      (.mark stream 1)
+      (if (neg? (.read stream))
+        stream
+        (do (.reset stream)
+            (f stream))))
+    (f body)))
+
 (defn- gunzip
   "Returns a gunzip'd version of the given byte array or input stream."
   [b]
@@ -168,7 +181,7 @@
 
 (defmethod do-decompress-body "gzip"
   [resp]
-  (update resp :body gunzip))
+  (update resp :body decompress gunzip))
 
 (defn- inflate
   "Returns a zlib inflate'd version of the given byte array or InputStream. Taken from hato."
@@ -191,7 +204,7 @@
 
 (defmethod do-decompress-body "deflate"
   [resp]
-  (update resp :body inflate))
+  (update resp :body decompress inflate))
 
 (defmethod do-decompress-body :default [resp]
   resp)
