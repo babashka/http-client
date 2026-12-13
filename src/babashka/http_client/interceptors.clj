@@ -155,8 +155,8 @@
       (str/lower-case encoding))))
 
 (defn- decompress
-  "Returns `(f body)`, or an empty stream when `body` is empty: a response
-  without content, e.g. a 304, may still have a content-encoding header."
+  "Returns `(f body)`, or an empty stream if `body` is an empty stream.
+  A response without content, e.g. a 304, may have a content-encoding header."
   [body f]
   (if (instance? java.io.InputStream body)
     (let [stream (java.io.BufferedInputStream. body)]
