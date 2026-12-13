@@ -131,8 +131,10 @@
   (is (= 200 (:status (http/delete "https://postman-echo.com/delete")))))
 
 (deftest no-content-length-without-body-test
-  ;; JDK 11 sends `Content-Length: 0` no matter how the request is built
-  (when (not= "11" (System/getProperty "java.specification.version"))
+  ;; JDK-8283544 makes a plain GET send `Content-Length: 0` before JDK 19 and 17.0.18
+  (when (let [[feature _ update] (map #(Long/parseLong %) (re-seq #"\d+" (System/getProperty "java.version")))]
+          (or (>= feature 19)
+              (and (= 17 feature) (>= (or update 0) 18))))
     (doseq [request [http/get http/delete]]
       (is (not (contains? (-> (request "http://localhost:12233/get")
                               :body
