@@ -273,6 +273,16 @@
         (recur (conj! params* param) (next kvs)))
       (str/join "&" (persistent! params*)))))
 
+(defn- set-method
+  "Passes no body publisher for a GET or DELETE without a body: given an
+  empty one, JDKs before 26 send `Content-Length: 0` (JDK-8358942)."
+  ^HttpRequest$Builder [^HttpRequest$Builder builder method body]
+  (let [method (method-keyword->str method)]
+    (case (when (nil? body) method)
+      "GET" (.GET builder)
+      "DELETE" (.DELETE builder)
+      (.method builder method (->body-publisher body)))))
+
 (defn ->request-builder ^HttpRequest$Builder [opts]
   (let [{:keys [expect-continue
                 headers
@@ -285,7 +295,7 @@
       (some? expect-continue) (.expectContinue expect-continue)
 
       (seq headers) (.headers (into-array String (aux/coerce-headers headers)))
-      method (.method (method-keyword->str method) (->body-publisher body))
+      method (set-method method body)
       timeout (.timeout (->timeout timeout))
       uri (.uri ^URI uri)
       version (.version (version-keyword->version-enum version)))))
