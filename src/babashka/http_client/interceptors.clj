@@ -156,7 +156,8 @@
 
 (defn- decompress
   "Returns `(f body)`, or an empty stream if `body` is an empty stream.
-  A response without content, e.g. a 304, may have a content-encoding header."
+  A response without content, e.g. a 304, may have a content-encoding header.
+  Closes `body` if `f` throws."
   [body f]
   (if (instance? java.io.InputStream body)
     (let [stream (java.io.BufferedInputStream. body)]
@@ -164,7 +165,12 @@
       (if (neg? (.read stream))
         stream
         (do (.reset stream)
-            (f stream))))
+            (try
+              (f stream)
+              (catch Throwable e
+                (try (.close stream)
+                     (catch Throwable e2 (.addSuppressed e e2)))
+                (throw e))))))
     (f body)))
 
 (defn- gunzip
@@ -172,12 +178,7 @@
   [b]
   (when b
     (when (instance? java.io.InputStream b)
-      (try
-        (GZIPInputStream. b)
-        (catch Throwable e
-          ;; the caller never gets the response, so nobody else can close it
-          (.close ^java.io.InputStream b)
-          (throw e))))))
+      (GZIPInputStream. b))))
 
 (defmethod do-decompress-body "gzip"
   [resp]
