@@ -383,7 +383,7 @@
   (doseq [encoding ["gzip" "deflate"]]
     (testing encoding
       (is (= {:status 304 :body ""}
-             (-> (http/get "https://clojure.org"
+             (-> (http/get "http://localhost:12233/304"
                            {:throw false
                             :client (fn [_req]
                                       {:status 304
