@@ -300,7 +300,7 @@ Request: adds `:authorization` header based on `:basic-auth` (a map
 
 
 Request: construct uri from map
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L222-L229">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L241-L248">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/decode-body">`decode-body`</a><a name="babashka.http-client.interceptors/decode-body"></a>
 
@@ -308,7 +308,7 @@ Request: construct uri from map
 
 
 Response: based on the value of `:as` in request, decodes as `:string`, `:stream` or `:bytes`. Defaults to `:string`.
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L208-L220">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L227-L239">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/decompress-body">`decompress-body`</a><a name="babashka.http-client.interceptors/decompress-body"></a>
 
@@ -316,7 +316,7 @@ Response: based on the value of `:as` in request, decodes as `:string`, `:stream
 
 
 Response: decompresses body based on  "content-encoding" header. Valid values: `gzip` and `deflate`.
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L194-L201">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L213-L220">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/default-interceptors">`default-interceptors`</a><a name="babashka.http-client.interceptors/default-interceptors"></a>
 
@@ -324,7 +324,7 @@ Response: decompresses body based on  "content-encoding" header. Valid values: `
 
 
 Default interceptor chain. Interceptors are called in order for request and in reverse order for response.
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L269-L281">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L288-L300">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/form-params">`form-params`</a><a name="babashka.http-client.interceptors/form-params"></a>
 
@@ -340,7 +340,7 @@ Request: encodes `:form-params` map and adds `:body`.
 
 
 Adds appropriate body and header if making a multipart request.
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L254-L267">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L273-L286">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/oauth-token">`oauth-token`</a><a name="babashka.http-client.interceptors/oauth-token"></a>
 
@@ -365,7 +365,7 @@ Request: encodes `:query-params` map and appends to `:uri`.
 
 
 Request: normalize :method option
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L231-L238">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L250-L257">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/throw-on-exceptional-status-code">`throw-on-exceptional-status-code`</a><a name="babashka.http-client.interceptors/throw-on-exceptional-status-code"></a>
 
@@ -373,13 +373,13 @@ Request: normalize :method option
 
 
 Response: throw on exceptional status codes
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L243-L252">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L262-L271">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/unexceptional-statuses">`unexceptional-statuses`</a><a name="babashka.http-client.interceptors/unexceptional-statuses"></a>
 
 
 
-<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L240-L241">Source</a></sub></p>
+<p><sub><a href="https://github.com/babashka/http-client/blob/main/src/babashka/http_client/interceptors.clj#L259-L260">Source</a></sub></p>
 
 ## <a name="babashka.http-client.interceptors/uri-with-query">`uri-with-query`</a><a name="babashka.http-client.interceptors/uri-with-query"></a>
 ``` clojure
