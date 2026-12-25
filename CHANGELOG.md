@@ -2,6 +2,10 @@
 
 Babashka [http-client](https://github.com/babashka/http-client): HTTP client for Clojure and babashka built on java.net.http
 
+## Unreleased
+
+- Document the `:decompress-body` option
+
 ## 0.4.27 (2026-12-14)
 
 - [#95](https://github.com/babashka/http-client/issues/95): don't send `Content-Length: 0` for a GET or DELETE without a body ([@klapuch](https://github.com/klapuch))
