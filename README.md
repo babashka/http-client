@@ -289,6 +289,15 @@ To accept gzipped or zipped responses, use:
 The above server only serves compressed responses, so if you remove the header, the request will fail.
 Accepting compressed responses may become the default in a later version of this library.
 
+To get the compressed bytes of a response, use `:decompress-body false`:
+
+``` clojure
+(http/get "https://api.stackexchange.com/2.2/sites"
+  {:headers {"Accept-Encoding" ["gzip" "deflate"]}
+   :as :bytes
+   :decompress-body false})
+```
+
 ### Interceptors
 
 Babashka http-client interceptors are similar to Pedestal interceptors. They are maps of `:name` (a string), `:request` (a function), `:response` (a function).

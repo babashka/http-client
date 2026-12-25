@@ -395,7 +395,14 @@
   (let [resp (http/get "http://localhost:12233/gzip"
                        {:headers {"Accept-Encoding" ["gzip" "deflate"]}})]
     (is (= "gzip" (get-in resp [:headers "content-encoding"])))
-    (is (-> resp :body (json/parse-string true) :items))))
+    (is (-> resp :body (json/parse-string true) :items)))
+  (testing ":decompress-body false returns the compressed bytes"
+    (let [{:keys [body]} (http/get "http://localhost:12233/gzip" {:as :bytes :decompress-body false})]
+      (is (-> (java.io.ByteArrayInputStream. body)
+              (java.util.zip.GZIPInputStream.)
+              slurp
+              (json/parse-string true)
+              :items)))))
 
 (deftest close-body-when-decompression-fails-test
   (doseq [[encoding content] [["gzip" "not gzip"]
